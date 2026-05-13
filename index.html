@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Operadores JavaScript</title>
+    <style>
+        :root {
+            --bg-color: #121214;
+            --card-bg: #202024;
+            --text-color: #e1e1e6;
+            --accent-color: #f7df1e;
+            --accent-text: #121214;
+            --border-color: #323238;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #202024 0%, #121214 100%);
+            border-bottom: 4px solid var(--accent-color);
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        th {
+            color: var(--accent-color);
+        }
+
+        code {
+            background-color: #121214;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #ff79c6;
+        }
+
+        .interactive-zone {
+            background-color: #121214;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: auto;
+        }
+
+        .interactive-zone h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #8b949e;
+        }
+
+        .inputs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--accent-color);
+            color: var(--accent-text);
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #e2cb1b;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 1rem;
+            text-align: center;
+            min-height: 24px;
+            color: #50fa7b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Operadores JavaScript</h1>
+        <p>Aprenda os conceitos essenciais e teste o comportamento em tempo real.</p>
+    </header>
+
+    <main>
+        <!-- Aritméticos -->
+        <section class="card">
+            <h2>Aritméticos</h2>
+            <table>
+                <tr><th>Op.</th><th>Descrição</th><th>Exemplo</th></tr>
+                <tr><td><code>+</code></td><td>Adição</td><td>5 + 2 = 7</td></tr>
+                <tr><td><code>-</code></td><td>Subtração</td><td>5 - 2 = 3</td></tr>
+                <tr><td><code>*</code></td><td>Multiplicação</td><td>5 * 2 = 10</td></tr>
+                <tr><td><code>/</code></td><td>Divisão</td><td>5 / 2 = 2.5</td></tr>
+                <tr><td><code>%</code></td><td>Resto (Módulo)</td><td>5 % 2 = 1</td></tr>
+            </table>
+            <div class="interactive-zone">
+                <h3>Teste Interativo (Resto)</h3>
+                <div class="inputs">
+                    <input type="number" id="art1" value="5">
+                    <input type="number" id="art2" value="2">
+                </div>
+                <button onclick="calcularAritmetico()">Calcular %</button>
+                <div class="result" id="res-aritmetico"></div>
+            </div>
+        </section>
+
+        <!-- Comparação -->
+        <section class="card">
+            <h2>Comparação</h2>
+            <table>
+                <tr><th>Op.</th><th>Descrição</th><th>Exemplo</th></tr>
+                <tr><td><code>==</code></td><td>Igual a (valor)</td><td>5 == '5' (true)</td></tr>
+                <tr><td><code>===</code></td><td>Estrito igual (tipo)</td><td>5 === '5' (false)</td></tr>
+                <tr><td><code>!=</code></td><td>Diferente</td><td>5 != 2 (true)</td></tr>
+                <tr><td><code>></code></td><td>Maior que</td><td>5 > 2 (true)</td></tr>
+                <tr><td><code><</code></td><td>Menor que</td><td>5 < 2 (false)</td></tr>
+            </table>
+            <div class="interactive-zone">
+                <h3>Teste Estrito (===)</h3>
+                <div class="inputs">
+                    <input type="text" id="comp1" value="5">
+                    <input type="text" id="comp2" value="5">
+                </div>
+                <button onclick="calcularComparacao()">Testar ===</button>
+                <div class="result" id="res-comparacao"></div>
+            </div>
+        </section>
+
+        <!-- Lógicos -->
+        <section class="card">
+            <h2>Lógicos</h2>
+            <table>
+                <tr><th>Op.</th><th>Descrição</th><th>Exemplo</th></tr>
+                <tr><td><code>&&</code></td><td>E (AND)</td><td>true && false (false)</td></tr>
+                <tr><td><code>||</code></td><td>OU (OR)</td><td>true || false (true)</td></tr>
+                <tr><td><code>!</code></td><td>NÃO (NOT)</td><td>!true (false)</td></tr>
+            </table>
+            <div class="interactive-zone">
+                <h3>Teste Lógico (AND)</h3>
+                <div class="inputs">
+                    <select id="log1" style="width:100%; padding:8px; background:#202024; color:white; border:1px solid #323238; border-radius:4px;">
+                        <option value="true">true</option>
+                        <option value="false">false</option>
+                    </select>
+                    <select id="log2" style="width:100%; padding:8px; background:#202024; color:white; border:1px solid #323238; border-radius:4px;">
+                        <option value="true">true</option>
+                        <option value="false">false</option>
+                    </select>
+                </div>
+                <button onclick="calcularLogico()">Testar &&</button>
+                <div class="result" id="res-logico"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function calcularAritmetico() {
+            const n1 = Number(document.getElementById('art1').value);
+            const n2 = Number(document.getElementById('art2').value);
+            const calculo = n1 % n2;
+            document.getElementById('res-aritmetico').innerText = `Resultado: ${calculo}`;
+        }
+
+        function calcularComparacao() {
+            let v1 = document.getElementById('comp1').value;
+            let v2 = document.getElementById('comp2').value;
+            
+            // Tenta converter para número se parecer número, para simular a diferença de tipos
+            const n1 = Number(v1);
+            const n2 = Number(v2);
+            
+            // Se o usuário digitou algo idêntico mas queremos testar tipos diferentes, tratamos internamente
+            // Exemplo: se o segundo campo for numérico e o primeiro string
+            const resultado = (v1 === v2);
+            
+            document.getElementById('res-comparacao').innerText = `Resultado: ${resultado}`;
+        }
+
+        function calcularLogico() {
+            const b1 = document.getElementById('log1').value === 'true';
+            const b2 = document.getElementById('log2').value === 'true';
+            const resultado = b1 && b2;
+            document.getElementById('res-logico').innerText = `Resultado: ${resultado}`;
+        }
+    </script>
+</body>
+</html>
